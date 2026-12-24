@@ -1,0 +1,766 @@
+
+/* =================================
+   1. PENGATURAN DASAR
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #761533;
+    --primary-dark: #4d1028;
+    --primary-light: #f8eaf0;
+    --background: #f6f6f8;
+    --white: #ffffff;
+    --text: #28232a;
+    --muted: #88818a;
+    --border: #ece8ec;
+    --green: #16845b;
+    --red: #dc3545;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* =================================
+   2. LAYOUT UTAMA
+================================= */
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =================================
+   3. SIDEBAR
+================================= */
+
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    background: var(--primary-dark);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 16px;
+    transition: 0.3s;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px 35px;
+}
+
+.brand-logo {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: white;
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.brand h2 {
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.brand small {
+    color: #d9b9c6;
+    font-size: 11px;
+}
+
+.sidebar-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #c9a8b6;
+    margin: 18px 10px 12px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #eadce2;
+    text-align: left;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.nav-item span {
+    font-size: 19px;
+    width: 23px;
+    text-align: center;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: #872647;
+    color: white;
+}
+
+.nav-item.active {
+    border-left: 4px solid #f3c4d5;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid #71364d;
+    padding: 20px 8px 0;
+}
+
+.admin-profile strong {
+    display: block;
+    font-size: 12px;
+}
+
+.admin-profile small {
+    font-size: 10px;
+    color: #d9b9c6;
+}
+
+/* =================================
+   4. AVATAR
+================================= */
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 50%;
+    background: #f0dce5;
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+/* =================================
+   5. MAIN CONTENT
+================================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    min-height: 85px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 30px;
+    gap: 15px;
+}
+
+.topbar h2 {
+    font-size: 20px;
+    color: var(--primary-dark);
+}
+
+.topbar p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.clock {
+    text-align: right;
+}
+
+.clock strong,
+.clock small {
+    display: block;
+}
+
+.clock strong {
+    color: var(--primary);
+    font-size: 15px;
+}
+
+.clock small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: var(--primary);
+    color: white;
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-size: 18px;
+}
+
+.content-area {
+    padding: 28px;
+    min-height: calc(100vh - 150px);
+}
+
+/* =================================
+   6. SISTEM HALAMAN
+================================= */
+
+.page {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-intro {
+    margin-bottom: 23px;
+}
+
+.page-intro h2 {
+    color: var(--primary-dark);
+    font-size: 24px;
+}
+
+.page-intro p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =================================
+   7. WELCOME
+================================= */
+
+.welcome {
+    background: linear-gradient(120deg, #761533, #a33c60);
+    border-radius: 13px;
+    padding: 30px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.welcome h1 {
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.welcome p {
+    font-size: 13px;
+    color: #f4dfe7;
+}
+
+.welcome-icon {
+    font-size: 55px;
+    opacity: 0.5;
+}
+
+/* =================================
+   8. STATISTIK
+================================= */
+
+.section-heading {
+    margin-bottom: 15px;
+    color: var(--primary-dark);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: white;
+    border-radius: 11px;
+    padding: 20px;
+    box-shadow: 0 2px 9px rgba(0,0,0,0.03);
+    border: 1px solid var(--border);
+}
+
+.stat-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+.purple {
+    background: #f1e8f9;
+    color: #8652b2;
+}
+
+.green {
+    background: #e4f5ec;
+    color: #16845b;
+}
+
+.orange {
+    background: #fff1df;
+    color: #d78a22;
+}
+
+.blue {
+    background: #e4f0fc;
+    color: #3278c5;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.stat-card h2 {
+    font-size: 24px;
+    margin: 3px 0;
+}
+
+.stat-card small {
+    color: #aaa;
+    font-size: 10px;
+}
+
+/* =================================
+   9. CARD
+================================= */
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 23px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.025);
+}
+
+.card h3 {
+    color: var(--primary-dark);
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.card-header p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =================================
+   10. FORM INPUT
+================================= */
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 12px;
+    margin: 15px 0 7px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ded9df;
+    border-radius: 7px;
+    outline: none;
+    font-size: 13px;
+    background: white;
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(118,21,51,0.08);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+/* =================================
+   11. TOMBOL
+================================= */
+
+.primary-button,
+.secondary-button,
+.danger-button {
+    border: none;
+    padding: 11px 17px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 17px;
+    transition: 0.2s;
+}
+
+.primary-button {
+    background: var(--primary);
+    color: white;
+}
+
+.primary-button:hover {
+    background: #4d1028;
+}
+
+.secondary-button {
+    background: #f1e6eb;
+    color: var(--primary);
+}
+
+.danger-button {
+    background: #dc3545;
+    color: white;
+}
+
+.primary-button:hover,
+.secondary-button:hover,
+.danger-button:hover {
+    transform: translateY(-2px);
+}
+
+.text-button {
+    border: none;
+    background: none;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.quick-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #faf7f8;
+    border: 1px solid var(--border);
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 13px;
+    color: var(--primary-dark);
+    text-align: left;
+    font-size: 12px;
+}
+
+.quick-button:hover {
+    background: var(--primary-light);
+}
+
+.quick-button span {
+    font-size: 20px;
+}
+
+/* =================================
+   12. TABEL
+================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+thead {
+    background: #f8eff3;
+}
+
+th {
+    color: var(--primary-dark);
+    font-size: 11px;
+    padding: 13px 10px;
+    text-align: left;
+}
+
+td {
+    padding: 13px 10px;
+    font-size: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+tbody tr:hover {
+    background: #fcf8fa;
+}
+
+.status {
+    display: inline-block;
+    background: #e5f5eb;
+    color: #16845b;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.action-button {
+    border: none;
+    padding: 7px 10px;
+    border-radius: 5px;
+    margin: 2px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.edit-button {
+    background: #e9f1ff;
+    color: #2867bd;
+}
+
+.delete-button {
+    background: #ffe8e8;
+    color: #d22d3d;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+}
+
+/* =================================
+   13. QR CODE
+================================= */
+
+#qrcode {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+#qrcode img {
+    border: 8px solid white;
+}
+
+#reader {
+    width: 100%;
+    max-width: 400px;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.scan-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.scan-result {
+    background: #f5f4f6;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.scan-result.success {
+    background: #e5f5eb;
+    color: #16845b;
+}
+
+.scan-result.error {
+    background: #ffe8e8;
+    color: #b91c1c;
+}
+
+/* =================================
+   14. FOOTER
+================================= */
+
+footer {
+    text-align: center;
+    background: white;
+    border-top: 1px solid var(--border);
+    padding: 18px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* =================================
+   15. RESPONSIVE
+================================= */
+
+@media(max-width: 1100px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(max-width: 750px) {
+
+    .sidebar {
+        position: fixed;
+        z-index: 1000;
+        left: -270px;
+        top: 0;
+        bottom: 0;
+        transition: 0.3s;
+    }
+
+    .sidebar.show {
+        left: 0;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .topbar {
+        padding: 13px;
+    }
+
+    .topbar h2 {
+        font-size: 16px;
+    }
+
+    .topbar-right {
+        gap: 8px;
+    }
+
+    .content-area {
+        padding: 16px;
+    }
+
+    .two-column {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        padding: 22px;
+    }
+
+    .welcome h1 {
+        font-size: 18px;
+    }
+
+    .welcome-icon {
+        display: none;
+    }
+
+}
+
+@media(max-width: 450px) {
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .clock {
+        display: none;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .scan-actions {
+        flex-direction: column;
+    }
+
+    .scan-actions button {
+        width: 100%;
+    }
+
+}

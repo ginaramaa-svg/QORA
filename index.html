@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Digital | STTM AR Fachruddin</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">Q</div>
+            <div>
+                <h2>QORA</h2>
+                <small>QR Online Attendance</small>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MENU UTAMA</div>
+
+        <nav class="navigation">
+
+            <button class="nav-item active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </button>
+
+            <button class="nav-item" data-page="absensi">
+                <span>▣</span> Absensi QR
+            </button>
+
+            <button class="nav-item" data-page="mahasiswa">
+                <span>♙</span> Data Mahasiswa
+            </button>
+
+            <button class="nav-item" data-page="riwayat">
+                <span>◷</span> Riwayat Absensi
+            </button>
+
+            <button class="nav-item" data-page="rekap">
+                <span>▤</span> Rekap Kehadiran
+            </button>
+
+        </nav>
+
+        <div class="sidebar-label">LAINNYA</div>
+
+        <nav class="navigation">
+            <button class="nav-item" data-page="pengaturan">
+                <span>⚙</span> Pengaturan
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="avatar">G</div>
+                <div>
+                    <strong>Gestion</strong>
+                    <small>Pengelola Sistem</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- AREA KONTEN -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <div>
+                <h2 id="page-title">Dashboard</h2>
+                <p>STTM AR Fachruddin Bojonegoro</p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="clock">
+                    <strong id="jam">00:00:00</strong>
+                    <small id="tanggal"></small>
+                </div>
+                <div class="avatar">G</div>
+            </div>
+
+        </header>
+
+
+        <div class="content-area">
+
+            <!-- ================================= -->
+            <!-- HALAMAN DASHBOARD -->
+            <!-- ================================= -->
+
+            <section class="page active" id="dashboard">
+
+                <div class="welcome">
+                    <div>
+                        <h1>Halo, Mahasiswa!</h1>
+                        <p>Siap Mengikuti Perkuliahan Hari Ini?</p>
+                        <p>Catat kehadiranmu dengan mudah dan praktis melalui pemindaian QR Code</p>
+                    </div>
+                    <span class="welcome-icon">▦</span>
+                </div>
+
+                <h3 class="section-heading">Ringkasan Kehadiran</h3>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">♙</div>
+                        <div>
+                            <p>Total Mahasiswa</p>
+                            <h2 id="total-mahasiswa">0</h2>
+                            <small>Mahasiswa terdaftar</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">✓</div>
+                        <div>
+                            <p>Hadir Hari Ini</p>
+                            <h2 id="total-hadir">0</h2>
+                            <small>Kehadiran tercatat</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">◷</div>
+                        <div>
+                            <p>Belum Hadir</p>
+                            <h2 id="total-belum">0</h2>
+                            <small>Belum melakukan absensi</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">▤</div>
+                        <div>
+                            <p>Total Riwayat</p>
+                            <h2 id="total-riwayat">0</h2>
+                            <small>Seluruh data kehadiran</small>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-grid">
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h3>Absensi Terbaru</h3>
+                                <p>Data kehadiran terakhir</p>
+                            </div>
+
+                            <button class="text-button" data-go="riwayat">
+                                Lihat Semua →
+                            </button>
+                        </div>
+
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Nama</th>
+                                        <th>NIM</th>
+                                        <th>Waktu</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboard-absensi"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card quick-card">
+                        <h3>Akses Cepat</h3>
+                        <p>Gunakan menu berikut untuk mengelola sistem.</p>
+
+                        <button class="quick-button" data-go="absensi">
+                            <span>▣</span>
+                            Buat dan Scan QR
+                        </button>
+
+                        <button class="quick-button" data-go="mahasiswa">
+                            <span>♙</span>
+                            Tambah Mahasiswa
+                        </button>
+
+                        <button class="quick-button" data-go="rekap">
+                            <span>▤</span>
+                            Lihat Rekap
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================= -->
+            <!-- HALAMAN ABSENSI QR -->
+            <!-- ================================= -->
+
+            <section class="page" id="absensi">
+
+                <div class="page-intro">
+                    <h2>Absensi QR Code</h2>
+                    <p>Buat QR Code mahasiswa atau lakukan pemindaian untuk mencatat kehadiran.</p>
+                </div>
+
+                <div class="two-column">
+
+                    <div class="card">
+                        <h3>Buat QR Code Mahasiswa</h3>
+
+                        <label>Nama Mahasiswa</label>
+                        <input type="text" id="nama" placeholder="Masukkan nama mahasiswa">
+
+                        <label>NIM</label>
+                        <input type="text" id="nim" placeholder="Masukkan NIM">
+
+                        <label>Program Studi</label>
+                        <input type="text" id="program_studi" placeholder="Masukkan program studi">
+
+                        <button class="primary-button" onclick="buatQR()">
+                            Buat QR Code
+                        </button>
+
+                        <div id="qrcode"></div>
+
+                        <button class="secondary-button" id="downloadQR" onclick="unduhQR()" hidden>
+                            Unduh QR Code
+                        </button>
+                    </div>
+
+
+                    <div class="card">
+                        <h3>Scan QR Code</h3>
+
+                        <p class="muted">
+                            Arahkan kamera ke QR Code mahasiswa untuk mencatat kehadiran.
+                        </p>
+
+                        <div class="scan-actions">
+                            <button class="primary-button" onclick="mulaiScan()">
+                                Mulai Scan
+                            </button>
+
+                            <button class="danger-button" onclick="berhentiScan()">
+                                Berhenti
+                            </button>
+                        </div>
+
+                        <div id="reader"></div>
+
+                        <div id="hasil-scan" class="scan-result">
+                            Scanner belum diaktifkan.
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================= -->
+            <!-- HALAMAN DATA MAHASISWA -->
+            <!-- ================================= -->
+
+            <section class="page" id="mahasiswa">
+
+                <div class="page-intro">
+                    <h2>Data Mahasiswa</h2>
+                    <p>Pengelolaan data mahasiswa yang terdaftar dalam sistem.</p>
+                </div>
+
+                <div class="card">
+
+                    <h3>Tambah Mahasiswa</h3>
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label>Nama Lengkap</label>
+                            <input type="text" id="daftar-nama" placeholder="Nama mahasiswa">
+                        </div>
+
+                        <div>
+                            <label>NIM</label>
+                            <input type="text" id="daftar-nim" placeholder="Nomor induk mahasiswa">
+                        </div>
+
+                        <div>
+                            <label>Program Studi</label>
+                            <input type="text" id="daftar-prodi" placeholder="Program studi">
+                        </div>
+
+                    </div>
+
+                    <button class="primary-button" onclick="tambahMahasiswa()">
+                        + Tambah Mahasiswa
+                    </button>
+
+                </div>
+
+
+                <div class="card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Daftar Mahasiswa Terdaftar</h3>
+                            <p>Seluruh mahasiswa yang telah didaftarkan.</p>
+                        </div>
+
+                        <input type="search" id="cari-mahasiswa"
+                               placeholder="Cari nama atau NIM...">
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Nama</th>
+                                    <th>NIM</th>
+                                    <th>Program Studi</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tabel-mahasiswa"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================= -->
+            <!-- HALAMAN RIWAYAT -->
+            <!-- ================================= -->
+
+            <section class="page" id="riwayat">
+
+                <div class="page-intro">
+                    <h2>Riwayat Absensi</h2>
+                    <p>Menampilkan seluruh catatan kehadiran mahasiswa.</p>
+                </div>
+
+                <div class="card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Riwayat Kehadiran</h3>
+                            <p>Catatan absensi berdasarkan tanggal dan waktu.</p>
+                        </div>
+
+                        <input type="search" id="cari-riwayat"
+                               placeholder="Cari nama atau NIM...">
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Nama</th>
+                                    <th>NIM</th>
+                                    <th>Program Studi</th>
+                                    <th>Tanggal</th>
+                                    <th>Waktu</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tabel-riwayat"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================= -->
+            <!-- HALAMAN REKAP -->
+            <!-- ================================= -->
+
+            <section class="page" id="rekap">
+
+                <div class="page-intro">
+                    <h2>Rekap Kehadiran</h2>
+                    <p>Ringkasan jumlah kehadiran masing-masing mahasiswa.</p>
+                </div>
+
+                <div class="card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Rekap Absensi Mahasiswa</h3>
+                            <p>Total kehadiran berdasarkan NIM.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Nama</th>
+                                    <th>NIM</th>
+                                    <th>Program Studi</th>
+                                    <th>Jumlah Hadir</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tabel-rekap"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================= -->
+            <!-- HALAMAN PENGATURAN -->
+            <!-- ================================= -->
+
+            <section class="page" id="pengaturan">
+
+                <div class="page-intro">
+                    <h2>Pengaturan Sistem</h2>
+                    <p>Informasi aplikasi dan pengelolaan penyimpanan data.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Informasi Aplikasi</h3>
+                    <p>Nama: QORA QR Online Attendance</p>
+                    <p>Institusi: STTM AR Fachruddin Bojonegoro</p>
+                    <p>Versi: 1.0.0</p>
+                    <p>Penyimpanan: Browser Local Storage</p>
+                </div>
+
+                <div class="card">
+                    <h3>Pengelolaan Data</h3>
+                    <p class="muted">
+                        Gunakan fitur ini untuk mengunduh salinan data absensi.
+                    </p>
+
+                    <button class="primary-button" onclick="eksporData()">
+                        Unduh Backup Data JSON
+                    </button>
+
+                </div>
+
+                <div class="card">
+                    <h3>Reset Data</h3>
+                    <p class="muted">
+                        Menghapus seluruh data mahasiswa dan riwayat absensi dari browser ini.
+                    </p>
+
+                    <button class="danger-button" onclick="resetData()">
+                        Reset Seluruh Data
+                    </button>
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <footer>
+            © 2026 QORA QR Online Attendance. 
+            <br>
+            STTM AR Fachruddin Bojonegoro
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
